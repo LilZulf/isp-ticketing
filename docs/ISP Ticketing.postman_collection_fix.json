@@ -1,0 +1,1218 @@
+{
+	"info": {
+		"_postman_id": "0870345f-1655-45a8-8825-e84f6bb02047",
+		"name": "ISP Ticketing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "7363948"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "admin@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/login"
+					},
+					"response": []
+				},
+				{
+					"name": "User Me",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{env}}/api/me"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": "{{env}}/api/logout"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Customer",
+			"item": [
+				{
+					"name": "Get Customers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/customers",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "100",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "najib",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Customer By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/customers/019a5422-4859-70b0-be65-136f094f2bb2",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"customers",
+								"019a5422-4859-70b0-be65-136f094f2bb2"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "100",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "parker",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Customer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "full_name",
+									"value": "najib",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "test2@mail.com",
+									"type": "text"
+								},
+								{
+									"key": "phone_number",
+									"value": "081230234595",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/customers"
+					},
+					"response": []
+				},
+				{
+					"name": "Edit Customer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "full_name",
+									"value": "Bagus Wifi",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "test2@mail.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "phone_number",
+									"value": "081230234595",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": "{{env}}/api/customers/019a5303-3811-718a-9078-9e9b35ac3300"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Customer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "full_name",
+									"value": "Bagus Wifi",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "test2@mail.com",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "phone_number",
+									"value": "081230234595",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": "{{env}}/api/customers/019a5303-3811-718a-9078-9e9b35ac3300"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Package",
+			"item": [
+				{
+					"name": "Get Packages",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/packages",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"packages"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "10 Mb",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "name",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Package By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/packages/019a5370-e262-704d-a1ad-7b39d9244dfc",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"packages",
+								"019a5370-e262-704d-a1ad-7b39d9244dfc"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "100",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "parker",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Streamix",
+									"type": "text"
+								},
+								{
+									"key": "speed",
+									"value": "12 Mbps",
+									"type": "text"
+								},
+								{
+									"key": "payment_term",
+									"value": "Monthly",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "120000",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "active",
+									"description": "[active, inactive, archive]",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/packages"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Streamix 12",
+									"type": "text"
+								},
+								{
+									"key": "speed",
+									"value": "12 Mbps",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "payment_term",
+									"value": "Monthly",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "price",
+									"value": "120000",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "active",
+									"description": "[active, inactive, archive]",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": "{{env}}/api/packages/019a537b-a8c6-714e-91a1-3ec6d642a1c2"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "{{env}}/api/packages/019a5370-e262-704d-a1ad-7b39d9244dfc"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Get Users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/users",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"users"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "10 Mb",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "name",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/users/06f58502-e628-4bb5-9923-c4fbf96c563c",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"06f58502-e628-4bb5-9923-c4fbf96c563c"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "100",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "parker",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "full_name",
+									"value": "najib zulfan",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "najibzulfan@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "najib123",
+									"type": "text"
+								},
+								{
+									"key": "role",
+									"value": "admin",
+									"description": "[active, inactive, archive]",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/users"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "full_name",
+									"value": "Najib Zulfan",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "najibzulfan@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "role",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": "{{env}}/api/users/019a5826-fff1-7045-9ab2-20fd4bc1ab2f"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "{{env}}/api/users/019a5826-fff1-7045-9ab2-20fd4bc1ab2f"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tickets",
+			"item": [
+				{
+					"name": "Assign Ticket From CS or Admin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "staff_id",
+									"value": "ea8a9873-3f63-4a68-b605-999f170c18f6",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/tickets/019a571a-4070-7066-86bc-065d61e78efd/assign"
+					},
+					"response": []
+				},
+				{
+					"name": "Change Status",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "next_status",
+									"value": "closed",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/tickets/019a571a-4070-7066-86bc-065d61e78efd/change-status"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Evidence",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "evidence",
+									"type": "file",
+									"src": "/C:/Users/najib/Downloads/Incoming.png"
+								}
+							]
+						},
+						"url": "{{env}}/api/tickets/019a57c9-f077-713d-b8ed-e05d34e8dc9e/evidence"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "customer_package_id",
+									"value": "0386572d-7d5c-47d6-ba62-b07c5ce585c8",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Wifi lemot bgt buktinya tuh 2",
+									"type": "text"
+								},
+								{
+									"key": "severity",
+									"value": "low",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{env}}/api/tickets/019a57c9-f077-713d-b8ed-e05d34e8dc9e"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tickets",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/tickets",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"tickets"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "null",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "created_by",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								},
+								{
+									"key": "search_field",
+									"value": "assigned_to",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get List Customer Packages",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/tickets/customer-packages?search=Daniel",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"tickets",
+								"customer-packages"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "Daniel"
+								},
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "created_by",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								},
+								{
+									"key": "search_field",
+									"value": "assigned_to",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "customer_package_id",
+									"value": "0386572d-7d5c-47d6-ba62-b07c5ce585c8",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Wifi lemot bgt bukti 12",
+									"type": "text"
+								},
+								{
+									"key": "severity",
+									"value": "high",
+									"type": "text"
+								},
+								{
+									"key": "evidence",
+									"type": "file",
+									"src": "/C:/Users/najib/Downloads/ERD Tiket.drawio (1).png",
+									"disabled": true
+								}
+							]
+						},
+						"url": "{{env}}/api/tickets"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "{{env}}/api/tickets/019a5723-d5f3-7294-a105-7de59a5fac45"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tickets By Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{env}}/api/tickets/019a571a-4070-7066-86bc-065d61e78efd",
+							"host": [
+								"{{env}}"
+							],
+							"path": [
+								"api",
+								"tickets",
+								"019a571a-4070-7066-86bc-065d61e78efd"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "10 Mb",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "name",
+									"disabled": true
+								},
+								{
+									"key": "fields[]",
+									"value": "full_nam",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "email",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "asc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "env",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
