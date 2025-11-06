@@ -1,0 +1,17 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\Customer;
+
+class CustomerSeeder extends Seeder
+{
+    /**
+     * Jalankan seeder untuk tabel customers.
+     */
+    public function run(): void
+    {
+        Customer::factory()->count(50)->create();
+    }
+}
